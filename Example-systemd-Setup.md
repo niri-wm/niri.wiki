@@ -45,4 +45,4 @@ In contrast to the `spawn-at-startup` config option, this lets you easily monito
 
 That's it!
 Now these three utilities will be started together with the niri session and stopped when it exits.
-You can also restart them with `systemctl --user restart waybar.service`, for example after editing their config files.
+You can also restart them with a command like `systemctl --user restart waybar.service`, for example after editing their config files.
