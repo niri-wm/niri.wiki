@@ -13,3 +13,9 @@ This way you can manage X11 windows inside the Xwayland instance.
 1. Run an X11 application there, e.g. `env DISPLAY=:0 flatpak run com.valvesoftware.Steam`.
 
 With fullscreen game inside a fullscreen Xwayland you get pretty much a normal gaming experience.
+
+One caveat is that currently rootful Xwayland doesn't seem to share clipboard with the compositor.
+For textual data you can do it manually using [wl-clipboard](https://github.com/bugaevc/wl-clipboard), for example:
+
+- `env DISPLAY=:0 xsel -ob | wl-copy` to copy from Xwayland to niri clipboard
+- `wl-paste | env DISPLAY=:0 xsel -ib` to copy from niri to Xwayland clipboard
