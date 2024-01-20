@@ -7,7 +7,7 @@ There seems to be a bug in VSCode's Wayland backend which causes the window to n
 
 ### WezTerm
 
-There's [a bug](https://github.com/wez/wezterm/issues/4708) in WezTerm that it waits for a zero-sized Wayland configure event. So, to run it, set this in niri config:
+There's [a bug](https://github.com/wez/wezterm/issues/4708) in WezTerm that it waits for a zero-sized Wayland configure event, so its window never shows up in niri. To work around it, set this in the niri config:
 
 ```
 layout {
@@ -15,4 +15,4 @@ layout {
 }
 ```
 
-This empty default column width lets windows pick their own initial width and works around the WezTerm bug.
+This empty default column width lets windows pick their own initial width and makes WezTerm show up properly.
