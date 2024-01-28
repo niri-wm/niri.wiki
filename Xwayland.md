@@ -1,7 +1,7 @@
 X11 is very cursed, so built-in Xwayland support is not planned at the moment.
 However, there are multiple solutions to running X11 apps in niri.
 
-## Directly running XWayland in rootful mode
+## Directly running Xwayland in rootful mode
 This method involves invoking XWayland directly and running it as its own window, it also requires an extra X11 window manager running inside it.
 
 ![Xwayland running in rootful mode.](https://github.com/YaLTeR/niri/assets/1794388/b64e96c4-a0bb-4316-94a0-ff445d4c7da7)
