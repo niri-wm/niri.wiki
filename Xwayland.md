@@ -34,7 +34,7 @@ To use Cage you need to:
 
 Optionally one can also modify the desktop entry for the application and add the `cage --` prefix to the `Exec` property. The Spotify Flatpak for example would look something like this:
 
-```
+```ini
 [Desktop Entry]
 Type=Application
 Name=Spotify
