@@ -1,5 +1,8 @@
 X11 is very cursed, so built-in Xwayland support is not planned at the moment.
-However, Xwayland has an excellent rootful mode which you can use to run X11 apps and play X11 games.
+However, there are multiple solutions to running X11 apps in niri.
+
+# Directly running XWayland in rootful mode
+This method involves invoking XWayland directly and running it as its own window, it also requires an extra X11 window manager running inside it.
 
 ![Xwayland running in rootful mode.](https://github.com/YaLTeR/niri/assets/1794388/b64e96c4-a0bb-4316-94a0-ff445d4c7da7)
 
@@ -19,3 +22,24 @@ For textual data you can do it manually using [wl-clipboard](https://github.com/
 
 - `env DISPLAY=:0 xsel -ob | wl-copy` to copy from Xwayland to niri clipboard
 - `wl-paste | env DISPLAY=:0 xsel -ib` to copy from niri to Xwayland clipboard
+
+# Using the Cage wayland compositor
+It is also possible to run the X11 application in [cage](https://github.com/cage-kiosk/cage), which runs a nested wayland session which also supports XWayland, where the X11 application can run in.
+Compared to the XWayland rootful method this does not require an extra X11 window manager and can be used with one command `cage -- /path/to/application`, however it can also cause issues if multiple windows are launched inside Cage, since Cage is meant to be used in kiosks, every new window will be automatically full screened and take over the previously opened window.
+
+To use cage you just have to:
+1. Install `cage`, it should be in most repositories
+2. Run `cage -- /path/to/application` and enjoy your X11 program on niri
+
+Optionally one can also modify the desktop entry for the application and add the `cage --` prefix to the `Exec` property.
+The spotify flatpak for example would look something like this:
+```
+[Desktop Entry]
+Type=Application
+Name=Spotify
+GenericName=Online music streaming service
+Comment=Access all of your favorite music
+Icon=com.spotify.Client
+Exec=cage -- flatpak run com.spotify.Client
+Terminal=false
+```
