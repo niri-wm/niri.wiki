@@ -6,6 +6,16 @@ Once a feature or fix is reasonably complete, you generally want to run a local 
 
 If you use an RPM-based distro, you can generate an RPM package for a local build with `cargo generate-rpm`.
 
+## Logging Levels
+
+Niri uses [`tracing`](https://lib.rs/crates/tracing) for logging. This is how logging levels are used:
+
+- `error!`: programming errors and bugs that are recoverable. Things you'd normally use `unwrap()` for. However, when a Wayland compositor crashes, it brings down the entire session, so it's better to recover and log an `error!` whenever reasonable. If you see an `ERROR` in the niri log, that always indicates a *bug*.
+- `warn!`: something bad but still *possible* happened. Informing the user that they did something wrong, or that their hardware did something weird, falls into this category. For example, config parsing errors should be indicated with a `warn!`.
+- `info!`: the most important messages related to normal operation. Running niri with `RUST_LOG=niri=info` should not make the user want to disable logging altogether.
+- `debug!`: less important messages related to normal operation. Running niri with `debug!` messages hidden should not negatively impact the UX.
+- `trace!`: everything that can be useful for debugging but is otherwise too spammy or performance intensive. `trace!` messages are *compiled out* of release builds.
+
 ## Tests
 
 We have some unit tests, most prominently for the layout code and for config parsing.
