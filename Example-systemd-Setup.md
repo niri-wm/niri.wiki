@@ -52,7 +52,7 @@ In contrast to the `spawn-at-startup` config option, this lets you easily monito
     Requisite=graphical-session.target
 
     [Service]
-    ExecStart=/usr/bin/swayidle -w timeout 600 'niri msg action power-off-monitors' before-sleep 'swaylock -f'
+    ExecStart=/usr/bin/swayidle -w timeout 601 'niri msg action power-off-monitors' timeout 600 'swaylock -f' before-sleep 'swaylock -f'
     Restart=on-failure
     ```
 
