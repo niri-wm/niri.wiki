@@ -7,92 +7,84 @@ Window rules are processed in order of appearance in the config file.
 This means that you can put more generic rules first, then override them for specific windows later.
 For example:
 
-```
-// Set open-maximized to true for all windows.
-window-rule {
-    open-maximized true
-}
+    // Set open-maximized to true for all windows.
+    window-rule {
+        open-maximized true
+    }
 
-// Then, for Alacritty, set open-maximized back to false.
-window-rule {
-    match app-id="Alacritty"
-    open-maximized false
-}
-```
+    // Then, for Alacritty, set open-maximized back to false.
+    window-rule {
+        match app-id="Alacritty"
+        open-maximized false
+    }
 
-> [!TIP]
+> \[!TIP]
 > In general, you cannot "unset" a property in a later rule, only set it to a different value.
 > Use the `exclude` directives to avoid applying a rule for specific windows.
 
 Here are all matchers and properties that a window rule could have:
 
-```
-window-rule {
-    match title="Firefox"
-    match app-id="Alacritty"
-    match is-active=true
-    match is-focused=false
+    window-rule {
+        match title="Firefox"
+        match app-id="Alacritty"
+        match is-active=true
+        match is-focused=false
 
-    // Properties that apply once upon window opening.
-    default-column-width { proportion 0.75; }
-    open-on-output "eDP-1"
-    open-maximized true
-    open-fullscreen true
+        // Properties that apply once upon window opening.
+        default-column-width { proportion 0.75; }
+        open-on-output "eDP-1"
+        open-maximized true
+        open-fullscreen true
 
-    // Properties that apply continuously.
-    draw-border-with-background false
-    opacity 0.5
-    block-out-from "screencast"
-    // block-out-from "screen-capture"
+        // Properties that apply continuously.
+        draw-border-with-background false
+        opacity 0.5
+        block-out-from "screencast"
+        // block-out-from "screen-capture"
 
-    min-width 100
-    max-width 200
-    min-height 300
-    max-height 300
-}
-```
+        min-width 100
+        max-width 200
+        min-height 300
+        max-height 300
+    }
 
 ### Window Matching
 
 Each window rule can have several `match` and `exclude` directives.
 In order for the rule to apply, a window needs to match *any* of the `match` directives, and *none* of the `exclude` directives.
 
-```
-window-rule {
-    // Match all Telegram windows...
-    match app-id=r#"^org\.telegram\.desktop$"#
+    window-rule {
+        // Match all Telegram windows...
+        match app-id=r#"^org\.telegram\.desktop$"#
 
-    // ...except the media viewer window.
-    exclude title="^Media viewer$"
+        // ...except the media viewer window.
+        exclude title="^Media viewer$"
 
-    // Properties to apply.
-    open-on-output "HDMI-A-1"
-}
-```
+        // Properties to apply.
+        open-on-output "HDMI-A-1"
+    }
 
 Match and exclude directives have the same syntax.
 There can be multiple *matchers* in one directive, then the window should match all of them for the directive to apply.
 
-```
-window-rule {
-    // Match Firefox windows with Gmail in title.
-    match app-id="org.mozilla.firefox" title="Gmail"
-}
+    window-rule {
+        // Match Firefox windows with Gmail in title.
+        match app-id="org.mozilla.firefox" title="Gmail"
+    }
 
-window-rule {
-    // Match Firefox, but only when it is active...
-    match app-id=r#"^org\.mozilla\.firefox$"# is-active=true
+    window-rule {
+        // Match Firefox, but only when it is active...
+        match app-id=r#"^org\.mozilla\.firefox$"# is-active=true
 
-    // ...or match Telegram...
-    match app-id=r#"^org\.telegram\.desktop$"#
+        // ...or match Telegram...
+        match app-id=r#"^org\.telegram\.desktop$"#
 
-    // ...but don't match the Telegram media viewer.
-    // If you open a tab in Firefox titled "Media viewer",
-    // it will not be excluded because it doesn't match the app-id
-    // of this exclude directive.
-    exclude app-id=r#"^org\.telegram\.desktop$"# title="Media viewer"
-}
-```
+        // ...but don't match the Telegram media viewer.
+        // If you open a tab in Firefox titled "Media viewer",
+        // it will not be excluded because it doesn't match the app-id
+        // of this exclude directive.
+        exclude app-id=r#"^org\.telegram\.desktop$"# title="Media viewer"
+    }
 
 Let's look at the matchers in more detail.
 
@@ -100,26 +92,22 @@ Let's look at the matchers in more detail.
 
 These are regular expressions that should match anywhere in the window title and app ID respectively.
 
-```
-// Match windows with title containing "Mozilla Firefox",
-// or windows with app ID containing "Alacritty".
-window-rule {
-    match title="Mozilla Firefox"
-    match app-id="Alacritty"
-}
-```
+    // Match windows with title containing "Mozilla Firefox",
+    // or windows with app ID containing "Alacritty".
+    window-rule {
+        match title="Mozilla Firefox"
+        match app-id="Alacritty"
+    }
 
 Raw KDL strings can be helpful for writing out regular expressions:
 
-```
-window-rule {
-    exclude app-id=r#"^org\.keepassxc\.KeePassXC$"#
-}
-```
+    window-rule {
+        exclude app-id=r#"^org\.keepassxc\.KeePassXC$"#
+    }
 
-> [!TIP]
+> \[!TIP]
 > One way to find the window title and app ID is to configure the `wlr/taskbar` module in [Waybar](https://github.com/Alexays/Waybar) to include them in the tooltip:
-> 
+>
 > ```json
 > "wlr/taskbar": {
 >     "tooltip-format": "{title} | {app_id}",
@@ -134,11 +122,9 @@ Matches active windows (same windows that have the active border / focus ring co
 Every workspace on the focused monitor will have one active window.
 This means that you will usually have multiple active windows (one per workspace), and when you switch between workspaces, you can see two active windows at once.
 
-```
-window-rule {
-    match is-active=true
-}
-```
+    window-rule {
+        match is-active=true
+    }
 
 #### `is-focused`
 
@@ -149,11 +135,9 @@ Contrary to `is-active`, there can only be a single focused window.
 Also, when opening a layer-shell application launcher or pop-up menu, the keyboard focus goes to layer-shell.
 While layer-shell has the keyboard focus, windows will not match this rule.
 
-```
-window-rule {
-    match is-focused=true
-}
-```
+    window-rule {
+        match is-focused=true
+    }
 
 ### Window Opening Properties
 
@@ -165,18 +149,16 @@ To be precise, they apply at the point when niri sends the initial configure req
 
 Set the default width for the new window.
 
-```
-// Give Blender and GIMP some guaranteed width on opening.
-window-rule {
-    match app-id="^blender$"
+    // Give Blender and GIMP some guaranteed width on opening.
+    window-rule {
+        match app-id="^blender$"
 
-    // GIMP app ID contains the version like "gimp-2.99",
-    // so we only match the beginning (with ^) and not the end.
-    match app-id="^gimp"
+        // GIMP app ID contains the version like "gimp-2.99",
+        // so we only match the beginning (with ^) and not the end.
+        match app-id="^gimp"
 
-    default-column-width { fixed 1200; }
-}
-```
+        default-column-width { fixed 1200; }
+    }
 
 #### `open-on-output`
 
@@ -186,51 +168,43 @@ If such an output does not exist, the window will open on the currently focused 
 
 If the window opens on an output that is not currently focused, the window will not be automatically focused.
 
-```
-// Open Firefox and Telegram (but not its Media Viewer)
-// on a specific monitor.
-window-rule {
-    match app-id=r#"^org\.mozilla\.firefox$"#
-    match app-id=r#"^org\.telegram\.desktop$"#
-    exclude app-id=r#"^org\.telegram\.desktop$"# title="^Media viewer$"
+    // Open Firefox and Telegram (but not its Media Viewer)
+    // on a specific monitor.
+    window-rule {
+        match app-id=r#"^org\.mozilla\.firefox$"#
+        match app-id=r#"^org\.telegram\.desktop$"#
+        exclude app-id=r#"^org\.telegram\.desktop$"# title="^Media viewer$"
 
-    open-on-output "HDMI-A-1"
-}
-```
+        open-on-output "HDMI-A-1"
+    }
 
 #### `open-maximized`
 
 Make the window open as a maximized column.
 
-```
-// Maximize Firefox by default.
-window-rule {
-    match app-id=r#"^org\.mozilla\.firefox$"#
+    // Maximize Firefox by default.
+    window-rule {
+        match app-id=r#"^org\.mozilla\.firefox$"#
 
-    open-maximized true
-}
-```
+        open-maximized true
+    }
 
 #### `open-fullscreen`
 
 Make the window open fullscreen.
 
-```
-window-rule {
-    open-fullscreen true
-}
-```
+    window-rule {
+        open-fullscreen true
+    }
 
 You can also set this to `false` to *prevent* a window from opening fullscreen.
 
-```
-// Make the Telegram media viewer open in windowed mode.
-window-rule {
-    match app-id=r#"^org\.telegram\.desktop$"# title="^Media viewer$"
+    // Make the Telegram media viewer open in windowed mode.
+    window-rule {
+        match app-id=r#"^org\.telegram\.desktop$"# title="^Media viewer$"
 
-    open-fullscreen false
-}
-```
+        open-fullscreen false
+    }
 
 ### Dynamic Properties
 
@@ -247,22 +221,20 @@ This can be useful for password managers or messenger windows, etc.
 
 To preview and set up this rule, check the `preview-render` option in the debug section of the config.
 
-> [!CAUTION]
+> \[!CAUTION]
 > The window is **not** blocked out from third-party screenshot tools.
 > If you open some screenshot tool with preview while screencasting, blocked out windows **will be visible** on the screencast.
 
 The built-in screenshot UI is not affected by this problem though.
 If you open the screenshot UI while screencasting, you will be able to select the area to screenshot while seeing all windows normally, but on a screencast the selection UI will display with windows blocked out.
 
-```
-// Block out password managers from screencasts.
-window-rule {
-    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
-    match app-id=r#"^org\.gnome\.World\.Secrets$"#
+    // Block out password managers from screencasts.
+    window-rule {
+        match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+        match app-id=r#"^org\.gnome\.World\.Secrets$"#
 
-    block-out-from "screencast"
-}
-```
+        block-out-from "screencast"
+    }
 
 Alternatively, you can block out the window out of *all* screen captures, including third-party screenshot tools.
 This way you avoid accidentally showing the window on a screencast when opening a third-party screenshot preview.
@@ -270,25 +242,21 @@ This way you avoid accidentally showing the window on a screencast when opening 
 This setting will still let you use the interactive built-in screenshot UI, but it will block out the window from the fully automatic screenshot actions, such as `screenshot-screen` and `screenshot-window`.
 The reasoning is that with an interactive selection, you can make sure that you avoid screenshotting sensitive content.
 
-```
-window-rule {
-    block-out-from "screen-capture"
-}
-```
+    window-rule {
+        block-out-from "screen-capture"
+    }
 
-> [!WARNING]
+> \[!WARNING]
 > Be careful when blocking out windows based on a dynamically changing window title.
 >
 > For example, you might try to block out specific Firefox tabs like this:
 >
-> ```
-> window-rule {
->     // Doesn't quite work! Try to block out the Gmail tab.
->     match app-id=r#"^org\.mozilla\.firefox$"# title="- Gmail "
-> 
->     block-out-from "screencast"
-> }
-> ```
+>     window-rule {
+>         // Doesn't quite work! Try to block out the Gmail tab.
+>         match app-id=r#"^org\.mozilla\.firefox$"# title="- Gmail "
+>
+>         block-out-from "screencast"
+>     }
 >
 > It will work, but when switching from a sensitive tab to a regular tab, the contents of the sensitive tab **will show up on a screencast** for an instant.
 >
@@ -307,14 +275,12 @@ Opacity is applied to every surface of the window individually, so subsurfaces a
 
 Also, focus ring and border with background will show through semitransparent windows (see `prefer-no-csd` and the `draw-border-with-background` window rule below).
 
-```
-// Make inactive windows semitransparent.
-window-rule {
-    match is-active=false
+    // Make inactive windows semitransparent.
+    window-rule {
+        match is-active=false
 
-    opacity 0.95
-}
-```
+        opacity 0.95
+    }
 
 #### `draw-border-with-background`
 
@@ -329,11 +295,9 @@ This property can be useful for rectangular windows that do not support the xdg-
 | --------------- | ------------------ |
 | ![](./img/simple-egl-border-with-background.png) | ![](./img/simple-egl-border-without-background.png) |
 
-```
-window-rule {
-    draw-border-with-background false
-}
-```
+    window-rule {
+        draw-border-with-background false
+    }
 
 #### Size Overrides
 
@@ -342,26 +306,24 @@ You can amend the window's minimum and maximum size in logical pixels.
 Keep in mind that the window itself always has a final say in its size.
 These values instruct niri to never ask the window to be smaller than the minimum you set, or to be bigger than the maximum you set.
 
-> [!NOTE]
+> \[!NOTE]
 > `max-height` will only apply to automatically-sized windows if it is equal to `min-height`.
 > Either set it equal to `min-height`, or change the window height manually after opening it with `set-window-height`.
 >
 > This is a limitation of niri's window height distribution algorithm.
 
-```
-window-rule {
-    min-width 100
-    max-width 200
-    min-height 300
-    max-height 300
-}
-```
+    window-rule {
+        min-width 100
+        max-width 200
+        min-height 300
+        max-height 300
+    }
 
-```
-// Fix OBS with server-side decorations missing a minimum width.
-window-rule {
-    match app-id=r#"^com\.obsproject\.Studio$"#
+<!---->
 
-    min-width 876
-}
-```
+    // Fix OBS with server-side decorations missing a minimum width.
+    window-rule {
+        match app-id=r#"^com\.obsproject\.Studio$"#
+
+        min-width 876
+    }

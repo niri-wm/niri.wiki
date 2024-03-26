@@ -1,15 +1,18 @@
 ## Usage
-* [Example systemd Setup](./Example-systemd-Setup.md)
-* [Important Software](./Important-Software.md)
-* [Layer‐Shell Components](./Layer%E2%80%90Shell-Components.md)
-* [VSCode, Chromium, WezTerm](./Application-Issues.md)
-* [Xwayland](./Xwayland.md)
+
+*   [Example systemd Setup](./Example-systemd-Setup)
+*   [Important Software](./Important-Software)
+*   [Layer‐Shell Components](./Layer%E2%80%90Shell-Components)
+*   [VSCode, Chromium, WezTerm](./Application-Issues)
+*   [Xwayland](./Xwayland)
 
 ## Configuration
-* [Overview](./Configuration:-Overview.md)
-* [Input](./Configuration:-Input.md)
-* [Window Rules](./Configuration:-Window-Rules.md)
+
+*   [Overview](./Configuration:-Overview)
+*   [Input](./Configuration:-Input)
+*   [Window Rules](./Configuration:-Window-Rules)
 
 ## Development
-* [Design Principles](./Design-Principles.md)
-* [Developing niri](./Developing-niri.md)
+
+*   [Design Principles](./Design-Principles)
+*   [Developing niri](./Developing-niri)
