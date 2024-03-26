@@ -11,6 +11,7 @@
 *   [Overview](./Configuration:-Overview)
 *   [Input](./Configuration:-Input)
 *   [Window Rules](./Configuration:-Window-Rules)
+*   [Animations](./Configuration:-Animations)
 
 ## Development
 
