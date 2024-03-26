@@ -12,6 +12,7 @@
 *   [Input](./Configuration:-Input)
 *   [Window Rules](./Configuration:-Window-Rules)
 *   [Animations](./Configuration:-Animations)
+*   [Debug Options](./Configuration:-Debug-Options)
 
 ## Development
 
