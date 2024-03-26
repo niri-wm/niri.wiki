@@ -10,6 +10,7 @@
 
 *   [Overview](./Configuration:-Overview)
 *   [Input](./Configuration:-Input)
+*   [Outputs](./Configuration:-Outputs)
 *   [Window Rules](./Configuration:-Window-Rules)
 *   [Animations](./Configuration:-Animations)
 *   [Debug Options](./Configuration:-Debug-Options)
