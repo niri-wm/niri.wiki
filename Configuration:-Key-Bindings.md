@@ -10,6 +10,7 @@ For example:
 
     binds {
         Mod+Left { focus-column-left; }
+        Super+Alt+L { spawn "swaylock"; }
     }
 
 The hotkey consists of modifiers separated by `+` signs, followed by an XKB key name in the end.
@@ -20,7 +21,7 @@ Valid modifiers are:
 *   `Shift`;
 *   `Alt`;
 *   `Super` or `Win`;
-*   `ISO_Level3_Shift` or `Mod5`---this is the AltGr key on certain layouts;
+*   `ISO_Level3_Shift` or `Mod5`—this is the AltGr key on certain layouts;
 *   `Mod`.
 
 `Mod` is a special modifier that is equal to `Super` when running niri on a TTY, and to `Alt` when running niri as a nested winit window.
