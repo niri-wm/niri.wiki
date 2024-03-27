@@ -11,6 +11,7 @@
 *   [Overview](./Configuration:-Overview)
 *   [Input](./Configuration:-Input)
 *   [Outputs](./Configuration:-Outputs)
+*   [Key Bindings](./Configuration:-Key-Bindings)
 *   [Window Rules](./Configuration:-Window-Rules)
 *   [Animations](./Configuration:-Animations)
 *   [Debug Options](./Configuration:-Debug-Options)
