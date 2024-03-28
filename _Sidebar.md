@@ -13,6 +13,7 @@
 *   [Outputs](./Configuration:-Outputs)
 *   [Key Bindings](./Configuration:-Key-Bindings)
 *   [Layout](./Configuration:-Layout)
+*   [Miscellaneous](./Configuration:-Miscellaneous)
 *   [Window Rules](./Configuration:-Window-Rules)
 *   [Animations](./Configuration:-Animations)
 *   [Debug Options](./Configuration:-Debug-Options)

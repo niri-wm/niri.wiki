@@ -1,3 +1,16 @@
+### Per-Section Documentation
+
+You can find documentation for various sections of the config on these wiki pages:
+
+*   [`input {}`](./Configuration:-Input)
+*   [`output "eDP-1" {}`](./Configuration:-Outputs)
+*   [`binds {}`](./Configuration:-Key-Bindings)
+*   [`layout {}`](./Configuration:-Layout)
+*   [top-level options](./Configuration:-Miscellaneous)
+*   [`window-rule {}`](./Configuration:-Window-Rules)
+*   [`animations {}`](./Configuration:-Animations)
+*   [`debug {}`](./Configuration:-Debug-Options)
+
 ### Loading
 
 Niri will load configuration from `$XDG_CONFIG_HOME/.config/niri/config.kdl` or `~/.config/niri/config.kdl`.
