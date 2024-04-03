@@ -18,11 +18,22 @@ Here's how you do it:
 
 With fullscreen game inside a fullscreen Xwayland you get pretty much a normal gaming experience.
 
+> \[!TIP]
+> If you don't run an X11 window manager, Xwayland will close and re-open its window every time all X11 windows close and a new one opens.
+> To prevent this, start an X11 WM inside as mentioned above, or open some other long-running X11 window.
+
 One caveat is that currently rootful Xwayland doesn't seem to share clipboard with the compositor.
 For textual data you can do it manually using [wl-clipboard](https://github.com/bugaevc/wl-clipboard), for example:
 
 *   `env DISPLAY=:0 xsel -ob | wl-copy` to copy from Xwayland to niri clipboard
-*   `wl-paste | env DISPLAY=:0 xsel -ib` to copy from niri to Xwayland clipboard
+*   `wl-paste -n | env DISPLAY=:0 xsel -ib` to copy from niri to Xwayland clipboard
+
+You can also bind these to hotkeys if you want:
+
+    binds {
+        Mod+Shift+C { spawn "sh" "-c" "env DISPLAY=:0 xsel -ob | wl-copy"; }
+        Mod+Shift+V { spawn "sh" "-c" "wl-paste -n | env DISPLAY=:0 xsel -ib"; }
+    }
 
 ## Using the Cage Wayland compositor
 
@@ -47,3 +58,20 @@ Icon=com.spotify.Client
 Exec=cage -- flatpak run com.spotify.Client
 Terminal=false
 ```
+
+## Using gamescope
+
+You can use [gamescope](https://github.com/ValveSoftware/gamescope) to run X11 games and even Steam itself.
+
+Similar to Cage, gamescope will only show a single, topmost window, so it's not very suitable to running regular apps.
+But you can run Steam in gamescope and then start some game from Steam just fine.
+
+    gamescope -- flatpak run com.valvesoftware.Steam
+
+To run gamescope fullscreen, you can pass flags that set the necessary resolution, and a flag that starts it in fullscreen mode:
+
+    gamescope -W 2560 -H 1440 -w 2560 -h 1440 -f  -- flatpak run com.valvesoftware.Steam
+
+> \[!NOTE]
+> If Steam terminates abnormally while running in gamescope, it seems that subsequent gamescope invocations will sometimes fail to start it properly.
+> If this happens, run Steam inside a rootful Xwayland as described above, then exit it normally, and then you will be able to use gamescope again.
