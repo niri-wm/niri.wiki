@@ -158,8 +158,6 @@ Since 0.1.5, this is also the animation that moves windows out of the way upon w
 
 #### `window-open`
 
-<sup>Since: 0.1.5</sup>
-
 Window opening animation.
 
 This one uses an easing type by default.
@@ -172,6 +170,8 @@ This one uses an easing type by default.
     }
 
 #### `window-close`
+
+<sup>Since: 0.1.5</sup>
 
 Window closing animation.
 
