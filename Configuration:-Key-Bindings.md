@@ -101,7 +101,9 @@ For example:
         XF86AudioRaiseVolume { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1+"; }
     }
 
-> \[!TIP] <sup>Since: 0.1.5</sup>
+> \[!TIP]
+>
+> <sup>Since: 0.1.5</sup>
 >
 > Spawn bindings have a special `allow-when-locked=true` property that makes them work even while the session is locked:
 >
