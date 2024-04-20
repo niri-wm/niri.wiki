@@ -1,11 +1,13 @@
 ## Usage
 
+*   [Getting Started](./Getting-Started)
 *   [Example systemd Setup](./Example-systemd-Setup)
 *   [Important Software](./Important-Software)
 *   [Layer‐Shell Components](./Layer%E2%80%90Shell-Components)
 *   [`niri msg`](./IPC)
 *   [VSCode, Chromium, WezTerm](./Application-Issues)
 *   [Xwayland](./Xwayland)
+*   [FAQ](./FAQ)
 
 ## Configuration
 
