@@ -165,6 +165,8 @@ If you want to skip the confirmation dialog, set the flag like so:
 
 #### `do-screen-transition`
 
+<sup>Since: 0.1.6</sup>
+
 Freeze the screen for a brief moment then crossfade to the new contents.
 
     binds {
