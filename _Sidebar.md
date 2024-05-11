@@ -7,6 +7,7 @@
 *   [`niri msg`](./IPC)
 *   [VSCode, Chromium, WezTerm](./Application-Issues)
 *   [Xwayland](./Xwayland)
+*   [Gestures](./Gestures)
 *   [FAQ](./FAQ)
 
 ## Configuration
