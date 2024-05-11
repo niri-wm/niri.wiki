@@ -29,6 +29,7 @@ Here are all matchers and properties that a window rule could have:
         match app-id="Alacritty"
         match is-active=true
         match is-focused=false
+        match is-active-in-column=true
 
         // Properties that apply once upon window opening.
         default-column-width { proportion 0.75; }
@@ -159,6 +160,8 @@ While layer-shell has the keyboard focus, windows will not match this rule.
     }
 
 #### `is-active-in-column`
+
+<sup>Since: 0.1.6</sup>
 
 Can be `true` or `false`.
 Matches the window that is the "active" window in its column.

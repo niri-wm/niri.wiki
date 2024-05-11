@@ -22,6 +22,12 @@ Here are all the options at a glance:
         enable-color-transformations-capability
     }
 
+    binds {
+        Mod+Shift+Ctrl+T { toggle-debug-tint; }
+        Mod+Shift+Ctrl+O { debug-toggle-opaque-regions; }
+        Mod+Shift+Ctrl+D { debug-toggle-damage; }
+    }
+
 ### `preview-render`
 
 Make niri render the monitors the same way as for a screencast or a screen capture.
