@@ -153,6 +153,7 @@ You can write a custom shader for drawing the window during an open animation.
 See [this example shader](./examples/open_custom_shader.frag) for a full documentation with several animations to experiment with.
 
 If a custom shader fails to compile, niri will print a warning and fall back to the default, or previous successfully compiled shader.
+When running niri as a systemd service, you can see the warnings in the journal: `journalctl -ef /usr/bin/niri`
 
 > \[!WARNING]
 >
@@ -208,6 +209,7 @@ You can write a custom shader for drawing the window during a close animation.
 See [this example shader](./examples/close_custom_shader.frag) for a full documentation with several animations to experiment with.
 
 If a custom shader fails to compile, niri will print a warning and fall back to the default, or previous successfully compiled shader.
+When running niri as a systemd service, you can see the warnings in the journal: `journalctl -ef /usr/bin/niri`
 
 > \[!WARNING]
 >
@@ -297,6 +299,7 @@ You can write a custom shader for drawing the window during a resize animation.
 See [this example shader](./examples/resize_custom_shader.frag) for a full documentation with several animations to experiment with.
 
 If a custom shader fails to compile, niri will print a warning and fall back to the default, or previous successfully compiled shader.
+When running niri as a systemd service, you can see the warnings in the journal: `journalctl -ef /usr/bin/niri`
 
 > \[!WARNING]
 >
