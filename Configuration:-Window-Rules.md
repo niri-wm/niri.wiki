@@ -231,6 +231,8 @@ If the window opens on an output that is not currently focused, the window will 
 
 #### `open-on-workspace`
 
+<sup>Since: 0.1.6</sup>
+
 Make the window open on a specific [named workspace](./Configuration:-Named-Workspaces).
 
 If such a workspace does not exist, the window will open on the currently focused workspace as usual.
