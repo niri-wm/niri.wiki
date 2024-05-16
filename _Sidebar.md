@@ -17,6 +17,7 @@
 *   [Outputs](./Configuration:-Outputs)
 *   [Key Bindings](./Configuration:-Key-Bindings)
 *   [Layout](./Configuration:-Layout)
+*   [Named Workspaces](./Configuration:-Named-Workspaces)
 *   [Miscellaneous](./Configuration:-Miscellaneous)
 *   [Window Rules](./Configuration:-Window-Rules)
 *   [Animations](./Configuration:-Animations)
