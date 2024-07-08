@@ -40,10 +40,14 @@ Lines starting with `//` are comments; they are ignored.
 
 Also, you can put `/-` in front of a section to comment out the entire section:
 
-    /-output "eDP-1" {
-        everything inside here
-        is ignored
-    }
+```kdl
+/-output "eDP-1" {
+    // Everything inside here is ignored.
+    // The display won't be turned off
+    // as the whole section is commented out.
+    off
+}
+```
 
 #### Flags
 
@@ -51,68 +55,78 @@ Toggle options in niri are commonly represented as flags.
 Writing out the flag enables it, and omitting it or commenting it out disables it.
 For example:
 
-    // "Focus follows mouse" is enabled.
-    input {
-        focus-follows-mouse
+```kdl
+// "Focus follows mouse" is enabled.
+input {
+    focus-follows-mouse
 
-        // Other settings...
-    }
+    // Other settings...
+}
+```
 
-<!---->
+```kdl
+// "Focus follows mouse" is disabled.
+input {
+    // focus-follows-mouse
 
-    // "Focus follows mouse" is disabled.
-    input {
-        // focus-follows-mouse
-
-        // Other settings...
-    }
+    // Other settings...
+}
+```
 
 #### Sections
 
 Most sections cannot be repeated. For example:
 
-    // This is valid: every section appears once.
-    input {
-        keyboard {
-            // ...
-        }
-
-        touchpad {
-            // ...
-        }
+```kdl
+// This is valid: every section appears once.
+input {
+    keyboard {
+        // ...
     }
 
-<!---->
-
-    // This is NOT valid: input section appears twice.
-    input {
-        keyboard {
-            // ...
-        }
+    touchpad {
+        // ...
     }
+}
+```
 
-    input {
-        touchpad {
-            // ...
-        }
+<!-- no-test -->
+
+```kdl
+// This is NOT valid: input section appears twice.
+input {
+    keyboard {
+        // ...
     }
+}
+
+input {
+    touchpad {
+        // ...
+    }
+}
+```
 
 Exceptions are, for example, sections that configure different devices by name:
 
-    output "eDP-1" {
-        // ...
-    }
+<!-- no-test -->
 
-    // This is valid: this section configures a different output.
-    output "HDMI-A-1" {
-        // ...
-    }
+```kdl
+output "eDP-1" {
+    // ...
+}
 
-    // This is NOT valid: "eDP-1" already appeared above.
-    // It will either throw a config parsing error, or otherwise not work.
-    output "eDP-1" {
-        // ...
-    }
+// This is valid: this section configures a different output.
+output "HDMI-A-1" {
+    // ...
+}
+
+// This is NOT valid: "eDP-1" already appeared above.
+// It will either throw a config parsing error, or otherwise not work.
+output "eDP-1" {
+    // ...
+}
+```
 
 ### Defaults
 

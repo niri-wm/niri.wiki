@@ -5,51 +5,53 @@ Additionally, you can disable or slow down all animations at once.
 
 Here's a quick glance at the available animations with their default values.
 
-    animations {
-        // Uncomment to turn off all animations.
-        // You can also put "off" into each individual animation to disable it.
-        // off
+```kdl
+animations {
+    // Uncomment to turn off all animations.
+    // You can also put "off" into each individual animation to disable it.
+    // off
 
-        // Slow down all animations by this factor. Values below 1 speed them up instead.
-        // slowdown 3.0
+    // Slow down all animations by this factor. Values below 1 speed them up instead.
+    // slowdown 3.0
 
-        // Individual animations.
+    // Individual animations.
 
-        workspace-switch {
-            spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
-        }
-
-        window-open {
-            duration-ms 150
-            curve "ease-out-expo"
-        }
-
-        window-close {
-            duration-ms 150
-            curve "ease-out-quad"
-        }
-
-        horizontal-view-movement {
-            spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
-        }
-
-        window-movement {
-            spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
-        }
-
-        window-resize {
-            spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
-        }
-
-        config-notification-open-close {
-            spring damping-ratio=0.6 stiffness=1000 epsilon=0.001
-        }
-
-        screenshot-ui-open {
-            duration-ms 200
-            curve "ease-out-quad"
-        }
+    workspace-switch {
+        spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
     }
+
+    window-open {
+        duration-ms 150
+        curve "ease-out-expo"
+    }
+
+    window-close {
+        duration-ms 150
+        curve "ease-out-quad"
+    }
+
+    horizontal-view-movement {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+    }
+
+    window-movement {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+    }
+
+    window-resize {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+    }
+
+    config-notification-open-close {
+        spring damping-ratio=0.6 stiffness=1000 epsilon=0.001
+    }
+
+    screenshot-ui-open {
+        duration-ms 200
+        curve "ease-out-quad"
+    }
+}
+```
 
 ### Animation Types
 
@@ -65,14 +67,14 @@ To use this animation, set the following parameters:
 *   `duration-ms`: duration of the animation in milliseconds.
 *   `curve`: the easing curve to use.
 
-<!---->
-
-    animations {
-        window-open {
-            duration-ms 150
-            curve "ease-out-expo"
-        }
+```kdl
+animations {
+    window-open {
+        duration-ms 150
+        curve "ease-out-expo"
     }
+}
+```
 
 Currently, niri only supports four curves:
 
@@ -95,11 +97,13 @@ You can use the [Elastic](https://flathub.org/apps/app.drey.Elastic) app to help
 
 A spring animation is configured like this, with three mandatory parameters:
 
-    animations {
-        workspace-switch {
-            spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
-        }
+```kdl
+animations {
+    workspace-switch {
+        spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
     }
+}
+```
 
 The `damping-ratio` goes from 0.1 to 10.0 and has the following properties:
 
@@ -130,11 +134,13 @@ Now let's go into more detail on the animations that you can configure.
 
 Animation when switching workspaces up and down, including after the vertical touchpad gesture (a spring is recommended).
 
-    animations {
-        workspace-switch {
-            spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
-        }
+```kdl
+animations {
+    workspace-switch {
+        spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
     }
+}
+```
 
 #### `window-open`
 
@@ -142,12 +148,14 @@ Window opening animation.
 
 This one uses an easing type by default.
 
-    animations {
-        window-open {
-            duration-ms 150
-            curve "ease-out-expo"
-        }
+```kdl
+animations {
+    window-open {
+        duration-ms 150
+        curve "ease-out-expo"
     }
+}
+```
 
 ##### `custom-shader`
 
@@ -167,28 +175,30 @@ When running niri as a systemd service, you can see the warnings in the journal:
 
 Example: open will fill the current geometry with a solid gradient that gradually fades in.
 
-    animations {
-        window-open {
-            duration-ms 250
-            curve "linear"
+```kdl
+animations {
+    window-open {
+        duration-ms 250
+        curve "linear"
 
-            custom-shader r"
-                vec4 open_color(vec3 coords_geo, vec3 size_geo) {
-                    vec4 color = vec4(0.0);
+        custom-shader r"
+            vec4 open_color(vec3 coords_geo, vec3 size_geo) {
+                vec4 color = vec4(0.0);
 
-                    if (0.0 <= coords_geo.x && coords_geo.x <= 1.0
-                            && 0.0 <= coords_geo.y && coords_geo.y <= 1.0)
-                    {
-                        vec4 from = vec4(1.0, 0.0, 0.0, 1.0);
-                        vec4 to = vec4(0.0, 1.0, 0.0, 1.0);
-                        color = mix(from, to, coords_geo.y);
-                    }
-
-                    return color * niri_clamped_progress;
+                if (0.0 <= coords_geo.x && coords_geo.x <= 1.0
+                        && 0.0 <= coords_geo.y && coords_geo.y <= 1.0)
+                {
+                    vec4 from = vec4(1.0, 0.0, 0.0, 1.0);
+                    vec4 to = vec4(0.0, 1.0, 0.0, 1.0);
+                    color = mix(from, to, coords_geo.y);
                 }
-            "
-        }
+
+                return color * niri_clamped_progress;
+            }
+        "
     }
+}
+```
 
 #### `window-close`
 
@@ -198,12 +208,14 @@ Window closing animation.
 
 This one uses an easing type by default.
 
-    animations {
-        window-close {
-            duration-ms 150
-            curve "ease-out-quad"
-        }
+```kdl
+animations {
+    window-close {
+        duration-ms 150
+        curve "ease-out-quad"
     }
+}
+```
 
 ##### `custom-shader`
 
@@ -223,25 +235,27 @@ When running niri as a systemd service, you can see the warnings in the journal:
 
 Example: close will fill the current geometry with a solid gradient that gradually fades away.
 
-    animations {
-        window-close {
-            custom-shader r"
-                vec4 close_color(vec3 coords_geo, vec3 size_geo) {
-                    vec4 color = vec4(0.0);
+```kdl
+animations {
+    window-close {
+        custom-shader r"
+            vec4 close_color(vec3 coords_geo, vec3 size_geo) {
+                vec4 color = vec4(0.0);
 
-                    if (0.0 <= coords_geo.x && coords_geo.x <= 1.0
-                            && 0.0 <= coords_geo.y && coords_geo.y <= 1.0)
-                    {
-                        vec4 from = vec4(1.0, 0.0, 0.0, 1.0);
-                        vec4 to = vec4(0.0, 1.0, 0.0, 1.0);
-                        color = mix(from, to, coords_geo.y);
-                    }
-
-                    return color * (1.0 - niri_clamped_progress);
+                if (0.0 <= coords_geo.x && coords_geo.x <= 1.0
+                        && 0.0 <= coords_geo.y && coords_geo.y <= 1.0)
+                {
+                    vec4 from = vec4(1.0, 0.0, 0.0, 1.0);
+                    vec4 to = vec4(0.0, 1.0, 0.0, 1.0);
+                    color = mix(from, to, coords_geo.y);
                 }
-            "
-        }
+
+                return color * (1.0 - niri_clamped_progress);
+            }
+        "
     }
+}
+```
 
 #### `horizontal-view-movement`
 
@@ -251,13 +265,13 @@ All horizontal camera view movement animations, such as:
 *   When a new window appears off-screen and the camera scrolls to it.
 *   After a horizontal touchpad gesture (a spring is recommended).
 
-<!---->
-
-    animations {
-        horizontal-view-movement {
-            spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
-        }
+```kdl
+animations {
+    horizontal-view-movement {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
     }
+}
+```
 
 #### `window-movement`
 
@@ -274,11 +288,13 @@ Includes:
 
 This animation *does not* include the camera view movement, such as scrolling the workspace left and right.
 
-    animations {
-        window-movement {
-            spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
-        }
+```kdl
+animations {
+    window-movement {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
     }
+}
+```
 
 #### `window-resize`
 
@@ -289,11 +305,13 @@ Window resize animation.
 Only manual window resizes are animated, i.e. when you resize the window with `switch-preset-column-width` or `maximize-column`.
 Also, very small resizes (up to 10 pixels) are not animated.
 
-    animations {
-        window-resize {
-            spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
-        }
+```kdl
+animations {
+    window-resize {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
     }
+}
+```
 
 ##### `custom-shader`
 
@@ -313,17 +331,19 @@ When running niri as a systemd service, you can see the warnings in the journal:
 
 Example: resize will show the next (after resize) window texture right away, stretched to the current geometry.
 
-    animations {
-        window-resize {
-            custom-shader r"
-                vec4 resize_color(vec3 coords_curr_geo, vec3 size_curr_geo) {
-                    vec3 coords_tex_next = niri_geo_to_tex_next * coords_curr_geo;
-                    vec4 color = texture2D(niri_tex_next, coords_tex_next.st);
-                    return color;
-                }
-            "
-        }
+```kdl
+animations {
+    window-resize {
+        custom-shader r"
+            vec4 resize_color(vec3 coords_curr_geo, vec3 size_curr_geo) {
+                vec3 coords_tex_next = niri_geo_to_tex_next * coords_curr_geo;
+                vec4 color = texture2D(niri_tex_next, coords_tex_next.st);
+                return color;
+            }
+        "
     }
+}
+```
 
 #### `config-notification-open-close`
 
@@ -331,11 +351,13 @@ The open/close animation of the config parse error and new default config notifi
 
 This one uses an underdamped spring by default (`damping-ratio=0.6`) which causes a slight oscillation in the end.
 
-    animations {
-        config-notification-open-close {
-            spring damping-ratio=0.6 stiffness=1000 epsilon=0.001
-        }
+```kdl
+animations {
+    config-notification-open-close {
+        spring damping-ratio=0.6 stiffness=1000 epsilon=0.001
     }
+}
+```
 
 #### `screenshot-ui-open`
 
@@ -343,12 +365,14 @@ This one uses an underdamped spring by default (`damping-ratio=0.6`) which cause
 
 The open (fade-in) animation of the screenshot UI.
 
-    animations {
-        screenshot-ui-open {
-            duration-ms 200
-            curve "ease-out-quad"
-        }
+```kdl
+animations {
+    screenshot-ui-open {
+        duration-ms 200
+        curve "ease-out-quad"
     }
+}
+```
 
 ### Synchronized Animations
 

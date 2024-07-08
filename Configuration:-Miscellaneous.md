@@ -4,26 +4,28 @@ This page documents all top-level options that don't otherwise have dedicated pa
 
 Here are all of these options at a glance:
 
-    spawn-at-startup "waybar"
-    spawn-at-startup "alacritty"
+```kdl
+spawn-at-startup "waybar"
+spawn-at-startup "alacritty"
 
-    prefer-no-csd
+prefer-no-csd
 
-    screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
-    environment {
-        QT_QPA_PLATFORM "wayland"
-        DISPLAY null
-    }
+environment {
+    QT_QPA_PLATFORM "wayland"
+    DISPLAY null
+}
 
-    cursor {
-        xcursor-theme "breeze_cursors"
-        xcursor-size 48
-    }
+cursor {
+    xcursor-theme "breeze_cursors"
+    xcursor-size 48
+}
 
-    hotkey-overlay {
-        skip-at-startup
-    }
+hotkey-overlay {
+    skip-at-startup
+}
+```
 
 ### `spawn-at-startup`
 
@@ -33,8 +35,10 @@ Add lines like this to spawn processes at niri startup.
 
 This option works the same way as the `spawn` key binding action, so please read about all its subtleties on the [key bindings](./Configuration:-Key-Bindings) page.
 
-    spawn-at-startup "waybar"
-    spawn-at-startup "alacritty"
+```kdl
+spawn-at-startup "waybar"
+spawn-at-startup "alacritty"
+```
 
 Note that running niri as a systemd session supports xdg-desktop-autostart out of the box, which may be more convenient to use.
 Thanks to this, apps that you configured to autostart in GNOME will also "just work" in niri, without any manual `spawn-at-startup` configuration.
@@ -54,7 +58,9 @@ With `prefer-no-csd` set, applications that negotiate server-side decorations th
 >
 > Restart applications after changing `prefer-no-csd` in the config to apply it.
 
-    prefer-no-csd
+```kdl
+prefer-no-csd
+```
 
 ### `screenshot-path`
 
@@ -65,32 +71,40 @@ The path is formatted with `strftime(3)` to give you the screenshot date and tim
 
 Niri will create the last folder of the path if it doesn't exist.
 
-    screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+```kdl
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+```
 
 You can also set this option to `null` to disable saving screenshots to disk.
 
-    screenshot-path null
+```kdl
+screenshot-path null
+```
 
 ### `environment`
 
 Override environment variables for processes spawned by niri.
 
-    environment {
-        // Set a variable like this:
-        // QT_QPA_PLATFORM "wayland"
+```kdl
+environment {
+    // Set a variable like this:
+    // QT_QPA_PLATFORM "wayland"
 
-        // Remove a variable by using null as the value:
-        // DISPLAY null
-    }
+    // Remove a variable by using null as the value:
+    // DISPLAY null
+}
+```
 
 ### `cursor`
 
 Change the theme and size of the cursor as well as set the `XCURSOR_THEME` and `XCURSOR_SIZE` environment variables.
 
-    cursor {
-        xcursor-theme "breeze_cursors"
-        xcursor-size 48
-    }
+```kdl
+cursor {
+    xcursor-theme "breeze_cursors"
+    xcursor-size 48
+}
+```
 
 ### `hotkey-overlay`
 
@@ -98,6 +112,8 @@ Settings for the "Important Hotkeys" overlay.
 
 Set the `skip-at-startup` flag if you don't want to see the hotkey help at niri startup.
 
-    hotkey-overlay {
-        skip-at-startup
-    }
+```kdl
+hotkey-overlay {
+    skip-at-startup
+}
+```

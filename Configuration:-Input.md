@@ -8,68 +8,70 @@ Currently, there's no way to configure specific devices individually (but that i
 
 All settings at a glance:
 
-    input {
-        keyboard {
-            xkb {
-                // layout "us"
-                // variant "colemak_dh_ortho"
-                // options "compose:ralt,ctrl:nocaps"
-                // model ""
-                // rules ""
-            }
-
-            // repeat-delay 600
-            // repeat-rate 25
-            // track-layout "global"
+```kdl
+input {
+    keyboard {
+        xkb {
+            // layout "us"
+            // variant "colemak_dh_ortho"
+            // options "compose:ralt,ctrl:nocaps"
+            // model ""
+            // rules ""
         }
 
-        touchpad {
-            // off
-            tap
-            // dwt
-            // dwtp
-            natural-scroll
-            // accel-speed 0.2
-            // accel-profile "flat"
-            // scroll-method "two-finger"
-            // tap-button-map "left-middle-right"
-            // click-method "clickfinger"
-            // left-handed
-            // disabled-on-external-mouse
-        }
-
-        mouse {
-            // off
-            // natural-scroll
-            // accel-speed 0.2
-            // accel-profile "flat"
-            // scroll-method "no-scroll"
-            // left-handed
-        }
-
-        trackpoint {
-            // off
-            // natural-scroll
-            // accel-speed 0.2
-            // accel-profile "flat"
-            // scroll-method "on-button-down"
-        }
-
-        tablet {
-            // off
-            map-to-output "eDP-1"
-            // left-handed
-        }
-
-        touch {
-            map-to-output "eDP-1"
-        }
-
-        // disable-power-key-handling
-        // warp-mouse-to-focus
-        // focus-follows-mouse max-scroll-amount="0%"
-        // workspace-auto-back-and-forth
+        // repeat-delay 600
+        // repeat-rate 25
+        // track-layout "global"
     }
+
+    touchpad {
+        // off
+        tap
+        // dwt
+        // dwtp
+        natural-scroll
+        // accel-speed 0.2
+        // accel-profile "flat"
+        // scroll-method "two-finger"
+        // tap-button-map "left-middle-right"
+        // click-method "clickfinger"
+        // left-handed
+        // disabled-on-external-mouse
+    }
+
+    mouse {
+        // off
+        // natural-scroll
+        // accel-speed 0.2
+        // accel-profile "flat"
+        // scroll-method "no-scroll"
+        // left-handed
+    }
+
+    trackpoint {
+        // off
+        // natural-scroll
+        // accel-speed 0.2
+        // accel-profile "flat"
+        // scroll-method "on-button-down"
+    }
+
+    tablet {
+        // off
+        map-to-output "eDP-1"
+        // left-handed
+    }
+
+    touch {
+        map-to-output "eDP-1"
+    }
+
+    // disable-power-key-handling
+    // warp-mouse-to-focus
+    // focus-follows-mouse max-scroll-amount="0%"
+    // workspace-auto-back-and-forth
+}
+```
 
 ### Keyboard
 
@@ -79,15 +81,17 @@ In the `xkb` section, you can set layout, variant, options, model and rules.
 These are passed directly to libxkbcommon, which is also used by most other Wayland compositors.
 See the `xkeyboard-config(7)` manual for more information.
 
-    input {
-        keyboard {
-            xkb {
-                layout "us"
-                variant "colemak_dh_ortho"
-                options "compose:ralt,ctrl:nocaps"
-            }
+```kdl
+input {
+    keyboard {
+        xkb {
+            layout "us"
+            variant "colemak_dh_ortho"
+            options "compose:ralt,ctrl:nocaps"
         }
     }
+}
+```
 
 When using multiple layouts, niri can remember the current layout globally (the default) or per-window.
 You can control this with the `track-layout` option.
@@ -95,25 +99,27 @@ You can control this with the `track-layout` option.
 *   `global`: layout change is global for all windows.
 *   `window`: layout is tracked for each window individually.
 
-<!---->
-
-    input {
-        keyboard {
-            track-layout "global"
-        }
+```kdl
+input {
+    keyboard {
+        track-layout "global"
     }
+}
+```
 
 #### Repeat
 
 Delay is in milliseconds before the keyboard repeat starts.
 Rate is in characters per second.
 
-    input {
-        keyboard {
-            repeat-delay 600
-            repeat-rate 25
-        }
+```kdl
+input {
+    keyboard {
+        repeat-delay 600
+        repeat-rate 25
     }
+}
+```
 
 ### Pointing Devices
 
@@ -148,15 +154,17 @@ Settings specific to `touchpad`, `mouse` and `tablet`:
 
 Tablets and touchscreens are absolute pointing devices that can be mapped to a specific output like so:
 
-    input {
-        tablet {
-            map-to-output "eDP-1"
-        }
-
-        touch {
-            map-to-output "eDP-1"
-        }
+```kdl
+input {
+    tablet {
+        map-to-output "eDP-1"
     }
+
+    touch {
+        map-to-output "eDP-1"
+    }
+}
+```
 
 Valid output names are the same as the ones used for output configuration.
 
@@ -171,9 +179,11 @@ These settings are not specific to a particular input device.
 By default, niri will take over the power button to make it sleep instead of power off.
 Set this if you would like to configure the power button elsewhere (i.e. `logind.conf`).
 
-    input {
-        disable-power-key-handling
-    }
+```kdl
+input {
+    disable-power-key-handling
+}
+```
 
 #### `warp-mouse-to-focus`
 
@@ -181,33 +191,39 @@ Makes the mouse warp to newly focused windows.
 
 X and Y coordinates are computed separately, i.e. if moving the mouse only horizontally is enough to put it inside the newly focused window, then it will move only horizontally.
 
-    input {
-        warp-mouse-to-focus
-    }
+```kdl
+input {
+    warp-mouse-to-focus
+}
+```
 
 #### `focus-follows-mouse`
 
 Focuses windows and outputs automatically when moving the mouse over them.
 
-    input {
-        focus-follows-mouse
-    }
+```kdl
+input {
+    focus-follows-mouse
+}
+```
 
 <sup>Since: 0.1.8</sup> You can optionally set `max-scroll-amount`.
 Then, focus-follows-mouse won't focus a window if it will result in the view scrolling more than the set amount.
 The value is a percentage of the working area width.
 
-    input {
-        // Allow focus-follows-mouse when it results in scrolling at most 10% of the screen.
-        focus-follows-mouse max-scroll-amount="10%"
-    }
+```kdl
+input {
+    // Allow focus-follows-mouse when it results in scrolling at most 10% of the screen.
+    focus-follows-mouse max-scroll-amount="10%"
+}
+```
 
-<!---->
-
-    input {
-        // Allow focus-follows-mouse only when it will not scroll the view.
-        focus-follows-mouse max-scroll-amount="0%"
-    }
+```kdl
+input {
+    // Allow focus-follows-mouse only when it will not scroll the view.
+    focus-follows-mouse max-scroll-amount="0%"
+}
+```
 
 #### `workspace-auto-back-and-forth`
 
@@ -216,6 +232,8 @@ If this flag is enabled, switching to the same workspace by index twice will swi
 
 Niri will correctly switch to the workspace you came from, even if workspaces were reordered in the meantime.
 
-    input {
-        workspace-auto-back-and-forth
-    }
+```kdl
+input {
+    workspace-auto-back-and-forth
+}
+```

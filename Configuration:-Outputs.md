@@ -5,18 +5,20 @@ You can disable or adjust this with `output` sections.
 
 Here's what it looks like with all properties written out:
 
-    output "eDP-1" {
-        // off
-        mode "1920x1080@120.030"
-        scale 2.0
-        transform "90"
-        position x=1280 y=0
-        variable-refresh-rate
-    }
+```kdl
+output "eDP-1" {
+    // off
+    mode "1920x1080@120.030"
+    scale 2.0
+    transform "90"
+    position x=1280 y=0
+    variable-refresh-rate
+}
 
-    output "HDMI-A-1" {
-        // ...settings for HDMI-A-1...
-    }
+output "HDMI-A-1" {
+    // ...settings for HDMI-A-1...
+}
+```
 
 Outputs are matched by connector name (i.e. `eDP-1`, `HDMI-A-1`) which you can find by running `niri msg outputs`.
 Usually, the built-in monitor in laptops will be called `eDP-1`.
@@ -28,10 +30,12 @@ Matching by output manufacturer and model is planned, but blocked on Smithay ado
 
 This flag turns off that output entirely.
 
-    // Turn off that monitor.
-    output "HDMI-A-1" {
-        off
-    }
+```kdl
+// Turn off that monitor.
+output "HDMI-A-1" {
+    off
+}
+```
 
 ### `mode`
 
@@ -45,18 +49,20 @@ If the mode is omitted altogether or doesn't work, niri will try to pick one aut
 Run `niri msg outputs` while inside a niri instance to list all outputs and their modes.
 The refresh rate that you set here must match *exactly*, down to the three decimal digits, to what you see in `niri msg outputs`.
 
-    // Set a high refresh rate for this monitor.
-    // High refresh rate monitors tend to use 60 Hz as their preferred mode,
-    // requiring a manual mode setting.
-    output "HDMI-A-1" {
-        mode "2560x1440@143.912"
-    }
+```kdl
+// Set a high refresh rate for this monitor.
+// High refresh rate monitors tend to use 60 Hz as their preferred mode,
+// requiring a manual mode setting.
+output "HDMI-A-1" {
+    mode "2560x1440@143.912"
+}
 
-    // Use a lower resolution on the built-in laptop monitor
-    // (for example, for testing purposes).
-    output "eDP-1" {
-        mode "1280x720"
-    }
+// Use a lower resolution on the built-in laptop monitor
+// (for example, for testing purposes).
+output "eDP-1" {
+    mode "1280x720"
+}
+```
 
 ### `scale`
 
@@ -70,9 +76,11 @@ Set the scale of the monitor.
 
 <sup>Since: 0.1.7</sup> Scale below 0 and above 10 will now fail during config parsing. Scale was previously clamped to these values anyway.
 
-    output "eDP-1" {
-        scale 2.0
-    }
+```kdl
+output "eDP-1" {
+    scale 2.0
+}
+```
 
 ### `transform`
 
@@ -81,9 +89,11 @@ Rotate the output counter-clockwise.
 Valid values are: `"normal"`, `"90"`, `"180"`, `"270"`, `"flipped"`, `"flipped-90"`, `"flipped-180"` and `"flipped-270"`.
 Values with `flipped` additionally flip the output.
 
-    output "HDMI-A-1" {
-        transform "90"
-    }
+```kdl
+output "HDMI-A-1" {
+    transform "90"
+}
+```
 
 ### `position`
 
@@ -97,9 +107,11 @@ The cursor can only move between directly adjacent outputs.
 > For example, a 3840×2160 output with scale 2.0 will have a logical size of 1920×1080, so to put another output directly adjacent to it on the right, set its x to 1920.
 > If the position is unset or results in an overlap, the output is instead placed automatically.
 
-    output "HDMI-A-1" {
-        position x=1280 y=0
-    }
+```kdl
+output "HDMI-A-1" {
+    position x=1280 y=0
+}
+```
 
 #### Automatic Positioning
 
@@ -128,6 +140,8 @@ You can check whether an output supports VRR in `niri msg outputs`.
 >
 > Some monitors will continuously modeset (flash black) with VRR enabled; I'm not sure if there's a way to fix it.
 
-    output "HDMI-A-1" {
-        variable-refresh-rate
-    }
+```kdl
+output "HDMI-A-1" {
+    variable-refresh-rate
+}
+```

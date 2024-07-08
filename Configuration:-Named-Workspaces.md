@@ -4,11 +4,13 @@
 
 You can declare named workspaces at the top level of the config:
 
-    workspace "browser"
+```kdl
+workspace "browser"
 
-    workspace "chat" {
-        open-on-output "DP-2"
-    }
+workspace "chat" {
+    open-on-output "DP-2"
+}
+```
 
 Contrary to normal dynamic workspaces, named workspaces always exist, even when they have no windows.
 Otherwise, they behave like any other workspace: you can move them around, move to a different monitor, and so on.
@@ -16,16 +18,18 @@ Otherwise, they behave like any other workspace: you can move them around, move 
 Actions like `focus-workspace` or `move-column-to-workspace` can refer to workspaces by name.
 Also, you can use an `open-on-workspace` window rule to make a window open on a specific named workspace:
 
-    // Declare a workspace named "chat" that opens on the "DP-2" output.
-    workspace "chat" {
-        open-on-output "DP-2"
-    }
+```kdl
+// Declare a workspace named "chat" that opens on the "DP-2" output.
+workspace "chat" {
+    open-on-output "DP-2"
+}
 
-    // Open Fractal on the "chat" workspace at niri startup.
-    window-rule {
-        match at-startup=true app-id=r#"^org\.gnome\.Fractal$"#
-        open-on-workspace "chat"
-    }
+// Open Fractal on the "chat" workspace at niri startup.
+window-rule {
+    match at-startup=true app-id=r#"^org\.gnome\.Fractal$"#
+    open-on-workspace "chat"
+}
+```
 
 Named workspaces initially appear in the order they are declared in the config file.
 When editing the config while niri is running, newly declared named workspaces will appear at the very top of a monitor.

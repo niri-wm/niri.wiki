@@ -4,43 +4,45 @@ In the `layout {}` section you can change various settings that influence how wi
 
 Here are the contents of this section at a glance:
 
-    layout {
-        gaps 16
-        center-focused-column "never"
+```kdl
+layout {
+    gaps 16
+    center-focused-column "never"
 
-        preset-column-widths {
-            proportion 0.33333
-            proportion 0.5
-            proportion 0.66667
-        }
-
-        default-column-width { proportion 0.5; }
-
-        focus-ring {
-            // off
-            width 4
-            active-color "#7fc8ff"
-            inactive-color "#505050"
-            // active-gradient from="#80c8ff" to="#bbddff" angle=45
-            // inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
-        }
-
-        border {
-            off
-            width 4
-            active-color "#ffc87f"
-            inactive-color "#505050"
-            // active-gradient from="#ffbb66" to="#ffc880" angle=45 relative-to="workspace-view"
-            // inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
-        }
-
-        struts {
-            // left 64
-            // right 64
-            // top 64
-            // bottom 64
-        }
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
     }
+
+    default-column-width { proportion 0.5; }
+
+    focus-ring {
+        // off
+        width 4
+        active-color "#7fc8ff"
+        inactive-color "#505050"
+        // active-gradient from="#80c8ff" to="#bbddff" angle=45
+        // inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
+    }
+
+    border {
+        off
+        width 4
+        active-color "#ffc87f"
+        inactive-color "#505050"
+        // active-gradient from="#ffbb66" to="#ffc880" angle=45 relative-to="workspace-view"
+        // inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
+    }
+
+    struts {
+        // left 64
+        // right 64
+        // top 64
+        // bottom 64
+    }
+}
+```
 
 ### `gaps`
 
@@ -50,9 +52,11 @@ Set gaps around (inside and outside) windows in logical pixels.
 The value will be rounded to physical pixels according to the scale factor of every output.
 For example, `gaps 0.5` on an output with `scale 2` will result in one physical-pixel wide gaps.
 
-    layout {
-        gaps 16
-    }
+```kdl
+layout {
+    gaps 16
+}
+```
 
 ### `center-focused-column`
 
@@ -63,11 +67,11 @@ This can be set to:
 *   `"always"`, the focused column will always be centered.
 *   `"on-overflow"`, focusing a column will center it if it doesn't fit on screen together with the previously focused column.
 
-<!---->
-
-    layout {
-        center-focused-column "always"
-    }
+```kdl
+layout {
+    center-focused-column "always"
+}
+```
 
 ### `preset-column-widths`
 
@@ -79,15 +83,17 @@ The default preset widths are <sup>1</sup>⁄<sub>3</sub>, <sup>1</sup>⁄<sub>2
 
 `fixed` sets the width in logical pixels exactly.
 
-    layout {
-        // Cycle between 1/3, 1/2, 2/3 of the output, and a fixed 1280 logical pixels.
-        preset-column-widths {
-            proportion 0.33333
-            proportion 0.5
-            proportion 0.66667
-            fixed 1280
-        }
+```kdl
+layout {
+    // Cycle between 1/3, 1/2, 2/3 of the output, and a fixed 1280 logical pixels.
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+        fixed 1280
     }
+}
+```
 
 > \[!NOTE]
 > Currently, due to an oversight, a preset `fixed` width does not take borders into account.
@@ -102,17 +108,21 @@ Set the default width of the new windows.
 
 The syntax is the same as in `preset-column-widths` above.
 
-    layout {
-        // Open new windows sized 1/3 of the output.
-        default-column-width { proportion 0.33333; }
-    }
+```kdl
+layout {
+    // Open new windows sized 1/3 of the output.
+    default-column-width { proportion 0.33333; }
+}
+```
 
 You can also leave the brackets empty, then the windows themselves will decide their initial width.
 
-    layout {
-        // New windows decide their initial width themselves.
-        default-column-width {}
-    }
+```kdl
+layout {
+    // New windows decide their initial width themselves.
+    default-column-width {}
+}
+```
 
 > \[!NOTE]
 > `default-column-width {}` causes niri to send a (0, H) size in the initial configure request.
@@ -129,8 +139,8 @@ They are very similar and have the same options.
 
 The difference is that the focus ring is drawn only around the active window, whereas borders are drawn around all windows and affect their sizes (windows shrink to make space for the borders).
 
-| Focus Ring | Border |
-| ---------- | ------ |
+| Focus Ring                | Border                |
+| ------------------------- | --------------------- |
 | ![](./img/focus-ring.png) | ![](./img/border.png) |
 
 > \[!TIP]
@@ -145,22 +155,24 @@ The difference is that the focus ring is drawn only around the active window, wh
 
 Focus ring and border have the following options.
 
-    layout {
-        // focus-ring has the same options.
-        border {
-            // Uncomment this line to disable the border.
-            // off
+```kdl
+layout {
+    // focus-ring has the same options.
+    border {
+        // Uncomment this line to disable the border.
+        // off
 
-            // Width of the border in logical pixels.
-            width 4
+        // Width of the border in logical pixels.
+        width 4
 
-            active-color "#ffc87f"
-            inactive-color "#505050"
+        active-color "#ffc87f"
+        inactive-color "#505050"
 
-            // active-gradient from="#ffbb66" to="#ffc880" angle=45 relative-to="workspace-view"
-            // inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
-        }
+        // active-gradient from="#ffbb66" to="#ffc880" angle=45 relative-to="workspace-view"
+        // inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
     }
+}
+```
 
 #### Width
 
@@ -170,11 +182,13 @@ Set the thickness of the border in logical pixels.
 The value will be rounded to physical pixels according to the scale factor of every output.
 For example, `width 0.5` on an output with `scale 2` will result in one physical-pixel thick borders.
 
-    layout {
-        border {
-            width 2
-        }
+```kdl
+layout {
+    border {
+        width 2
     }
+}
+```
 
 #### Colors
 
@@ -199,26 +213,30 @@ Gradients are rendered the same as CSS [`linear-gradient(angle, from, to)`](http
 The angle works the same as in `linear-gradient`, and is optional, defaulting to `180` (top-to-bottom gradient).
 You can use any CSS linear-gradient tool on the web to set these up, like [this one](https://www.css-gradient.com/).
 
-    layout {
-        focus-ring {
-            active-gradient from="#80c8ff" to="#bbddff" angle=45
-        }
+```kdl
+layout {
+    focus-ring {
+        active-gradient from="#80c8ff" to="#bbddff" angle=45
     }
+}
+```
 
 Gradients can be colored relative to windows individually (the default), or to the whole view of the workspace.
 To do that, set `relative-to="workspace-view"`.
 Here's a visual example:
 
-| Default  | `relative-to="workspace-view"` |
-| --- | --- |
+| Default                          | `relative-to="workspace-view"`                      |
+| -------------------------------- | --------------------------------------------------- |
 | ![](./img/gradients-default.png) | ![](./img/gradients-relative-to-workspace-view.png) |
 
-    layout {
-        border {
-            active-gradient from="#ffbb66" to="#ffc880" angle=45 relative-to="workspace-view"
-            inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
-        }
+```kdl
+layout {
+    border {
+        active-gradient from="#ffbb66" to="#ffc880" angle=45 relative-to="workspace-view"
+        inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
     }
+}
+```
 
 ### `struts`
 
@@ -233,13 +251,15 @@ Top and bottom struts will simply add outer gaps in addition to the area occupie
 The value will be rounded to physical pixels according to the scale factor of every output.
 For example, `top 0.5` on an output with `scale 2` will result in one physical-pixel wide top strut.
 
-    layout {
-        struts {
-            left 64
-            right 64
-            top 64
-            bottom 64
-        }
+```kdl
+layout {
+    struts {
+        left 64
+        right 64
+        top 64
+        bottom 64
     }
+}
+```
 
 ![](./img/struts.png)
