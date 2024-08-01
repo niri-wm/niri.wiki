@@ -28,3 +28,4 @@
 *   [Design Principles](./Design-Principles)
 *   [Developing niri](./Developing-niri)
 *   [Fractional Layout](./Fractional-Layout)
+*   [Redraw Loop](./Redraw-Loop)
