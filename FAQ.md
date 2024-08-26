@@ -28,9 +28,21 @@ By default, Waybar is on the `bottom` layer, which is behind windows, so Waybar 
 
 Put this window rule in your config:
 
-    window-rule {
-        geometry-corner-radius 12
-        clip-to-geometry true
-    }
+```kdl
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+```
 
 For more information, check [this wiki section](https://github.com/YaLTeR/niri/wiki/Configuration:-Window-Rules#geometry-corner-radius).
+
+### How to hide the "Important Hotkeys" pop-up at the start?
+
+Put this into your config:
+
+```kdl
+hotkey-overlay {
+    skip-at-startup
+}
+```
