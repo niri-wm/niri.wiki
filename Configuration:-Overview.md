@@ -5,6 +5,7 @@ You can find documentation for various sections of the config on these wiki page
 *   [`input {}`](./Configuration:-Input)
 *   [`output "eDP-1" {}`](./Configuration:-Outputs)
 *   [`binds {}`](./Configuration:-Key-Bindings)
+*   [`switch-events {}`](./Configuration:-Switch-Events)
 *   [`layout {}`](./Configuration:-Layout)
 *   [top-level options](./Configuration:-Miscellaneous)
 *   [`window-rule {}`](./Configuration:-Window-Rules)

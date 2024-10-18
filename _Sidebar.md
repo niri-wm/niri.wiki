@@ -16,6 +16,7 @@
 *   [Input](./Configuration:-Input)
 *   [Outputs](./Configuration:-Outputs)
 *   [Key Bindings](./Configuration:-Key-Bindings)
+*   [Switch Events](./Configuration:-Switch-Events)
 *   [Layout](./Configuration:-Layout)
 *   [Named Workspaces](./Configuration:-Named-Workspaces)
 *   [Miscellaneous](./Configuration:-Miscellaneous)
