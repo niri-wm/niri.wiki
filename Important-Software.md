@@ -29,3 +29,10 @@ Note that to start `plasma-polkit-agent` with systemd on Fedora, you'll need to 
     systemctl --user edit --full plasma-polkit-agent.service
 
 Then add `After=graphical-session.target`.
+
+### Xwayland
+
+To run X11 apps like Steam or Discord, you can use [xwayland-satellite].
+Check [the Xwayland wiki page](./Xwayland) for instructions.
+
+[xwayland-satellite]: https://github.com/Supreeeme/xwayland-satellite
