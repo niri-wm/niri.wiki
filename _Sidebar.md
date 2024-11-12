@@ -5,7 +5,7 @@
 *   [Important Software](./Important-Software)
 *   [Layer‐Shell Components](./Layer%E2%80%90Shell-Components)
 *   [IPC, `niri msg`](./IPC)
-*   [VSCode, Chromium, WezTerm](./Application-Issues)
+*   [Application-Specific Issues](./Application-Issues)
 *   [Xwayland](./Xwayland)
 *   [Gestures](./Gestures)
 *   [FAQ](./FAQ)
