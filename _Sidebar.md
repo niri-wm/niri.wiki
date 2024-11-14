@@ -21,6 +21,7 @@
 *   [Named Workspaces](./Configuration:-Named-Workspaces)
 *   [Miscellaneous](./Configuration:-Miscellaneous)
 *   [Window Rules](./Configuration:-Window-Rules)
+*   [Layer Rules](./Configuration:-Layer-Rules)
 *   [Animations](./Configuration:-Animations)
 *   [Debug Options](./Configuration:-Debug-Options)
 
