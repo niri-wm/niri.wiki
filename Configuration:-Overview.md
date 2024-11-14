@@ -9,6 +9,7 @@ You can find documentation for various sections of the config on these wiki page
 *   [`layout {}`](./Configuration:-Layout)
 *   [top-level options](./Configuration:-Miscellaneous)
 *   [`window-rule {}`](./Configuration:-Window-Rules)
+*   [`layer-rule {}`](./Configuration:-Layer-Rules)
 *   [`animations {}`](./Configuration:-Animations)
 *   [`debug {}`](./Configuration:-Debug-Options)
 
