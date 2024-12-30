@@ -3,6 +3,7 @@
 *   [Getting Started](./Getting-Started)
 *   [Example systemd Setup](./Example-systemd-Setup)
 *   [Important Software](./Important-Software)
+*   [Floating Windows](./Floating-Windows)
 *   [Layer‐Shell Components](./Layer%E2%80%90Shell-Components)
 *   [IPC, `niri msg`](./IPC)
 *   [Application-Specific Issues](./Application-Issues)
