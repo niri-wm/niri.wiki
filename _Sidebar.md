@@ -9,6 +9,7 @@
 *   [Application-Specific Issues](./Application-Issues)
 *   [Xwayland](./Xwayland)
 *   [Gestures](./Gestures)
+*   [Packaging niri](./Packaging-niri)
 *   [FAQ](./FAQ)
 
 ## Configuration
