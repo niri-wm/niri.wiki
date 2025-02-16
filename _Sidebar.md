@@ -26,6 +26,7 @@
 *   [Window Rules](./Configuration:-Window-Rules)
 *   [Layer Rules](./Configuration:-Layer-Rules)
 *   [Animations](./Configuration:-Animations)
+*   [Gestures](./Configuration:-Gestures)
 *   [Debug Options](./Configuration:-Debug-Options)
 
 ## Development
