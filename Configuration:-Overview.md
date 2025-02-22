@@ -11,6 +11,7 @@ You can find documentation for various sections of the config on these wiki page
 *   [`window-rule {}`](./Configuration:-Window-Rules)
 *   [`layer-rule {}`](./Configuration:-Layer-Rules)
 *   [`animations {}`](./Configuration:-Animations)
+*   [`gestures {}`](./Configuration:-Gestures)
 *   [`debug {}`](./Configuration:-Debug-Options)
 
 ### Loading
