@@ -82,8 +82,6 @@ You use it with a special border color to clearly indicate screencasted windows.
 This also works for windows targetted by dynamic screencasts.
 However, it will not work for windows that just happen to be visible in a full-monitor screencast.
 
-![](https://github.com/user-attachments/assets/375b381e-3a87-4e94-8676-44404971d893)
-
 ```kdl
 // Indicate screencasted windows with red colors.
 window-rule {
