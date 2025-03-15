@@ -2,7 +2,7 @@ Since niri is not a complete desktop environment, you will very likely want to r
 
 ### Notification Daemon
 
-Many apps need one. For example, [mako](https://github.com/emersion/mako) works well. Use [a systemd setup](./Example-systemd-Setup) or `spawn-at-startup`.
+Many apps need one. For example, [mako](https://github.com/emersion/mako) works well. Use [a systemd setup](./Example-systemd-Setup) or [`spawn-at-startup`](./Configuration:-Miscellaneous#spawn-at-startup).
 
 ### Portals
 
@@ -14,7 +14,7 @@ Portals **require** [running niri as a session](./Getting-Started), which means 
 *   `xdg-desktop-portal-gnome`: required for screencasting support.
 *   `gnome-keyring`: implements the Secret portal, required for certain apps to work.
 
-Then systemd should start them on-demand automatically. These particular portals are configured in `niri-portals.conf` which [must be installed](https://github.com/YaLTeR/niri/wiki/Getting-Started#installation) in the correct location.
+Then systemd should start them on-demand automatically. These particular portals are configured in `niri-portals.conf` which [must be installed](./Getting-Started#manual-installation) in the correct location.
 
 Since we're using `xdg-desktop-portal-gnome`, Flatpak apps will read the GNOME UI settings. For example, to enable the dark style, run:
 
@@ -22,7 +22,7 @@ Since we're using `xdg-desktop-portal-gnome`, Flatpak apps will read the GNOME U
 
 ### Authentication Agent
 
-Required when apps need to ask for root permissions. Something like `plasma-polkit-agent` works fine. Start it [with systemd](./Example-systemd-Setup) or with `spawn-at-startup`.
+Required when apps need to ask for root permissions. Something like `plasma-polkit-agent` works fine. Start it [with systemd](./Example-systemd-Setup) or with [`spawn-at-startup`](./Configuration:-Miscellaneous#spawn-at-startup).
 
 Note that to start `plasma-polkit-agent` with systemd on Fedora, you'll need to override its systemd service to add the correct dependency. Run:
 
