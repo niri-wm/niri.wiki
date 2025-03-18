@@ -129,7 +129,7 @@ binds {
 
 Keep in mind that not all apps react to fullscreening, so it may sometimes look as if the bind did nothing.
 
-Here's an example showing a windowed-fullscreen Google Slides presentation, along with the presenter view and a meeting app:
+Here's an example showing a windowed-fullscreen Google Slides [presentation](https://youtu.be/Kmz8ODolnDg), along with the presenter view and a meeting app:
 
 ![Windowed Google Slides presentation, another window showing the presenter view, and another window showing Zoom UI casting the presentation.](https://github.com/user-attachments/assets/b2b49eea-f5a0-4c0a-b537-51fd1949a59d)
 
