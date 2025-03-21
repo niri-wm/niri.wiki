@@ -3,6 +3,7 @@
 *   [Getting Started](./Getting-Started)
 *   [Example systemd Setup](./Example-systemd-Setup)
 *   [Important Software](./Important-Software)
+*   [Workspaces](./Workspaces)
 *   [Floating Windows](./Floating-Windows)
 *   [Tabs](./Tabs)
 *   [Screencasting](./Screencasting)
