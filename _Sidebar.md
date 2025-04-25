@@ -6,6 +6,7 @@
 *   [Workspaces](./Workspaces)
 *   [Floating Windows](./Floating-Windows)
 *   [Tabs](./Tabs)
+*   [Overview](./Overview)
 *   [Screencasting](./Screencasting)
 *   [Layer‐Shell Components](./Layer%E2%80%90Shell-Components)
 *   [IPC, `niri msg`](./IPC)
