@@ -18,7 +18,7 @@
 
 ## Configuration
 
-*   [Overview](./Configuration:-Overview)
+*   [Introduction](./Configuration:-Introduction)
 *   [Input](./Configuration:-Input)
 *   [Outputs](./Configuration:-Outputs)
 *   [Key Bindings](./Configuration:-Key-Bindings)
