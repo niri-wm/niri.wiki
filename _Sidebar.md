@@ -37,6 +37,7 @@
 
 *   [Design Principles](./Development:-Design-Principles)
 *   [Developing niri](./Development:-Developing-niri)
+*   [Documenting niri](./Development:-Documenting-niri)
 *   [Fractional Layout](./Development:-Fractional-Layout)
 *   [Redraw Loop](./Development:-Redraw-Loop)
 *   [Animation Timing](./Development:-Animation-Timing)

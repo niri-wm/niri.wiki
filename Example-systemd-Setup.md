@@ -17,14 +17,16 @@ Unlike [`spawn-at-startup`](./Configuration:-Miscellaneous#spawn-at-startup), th
     So we will make our own.
     Create `~/.config/systemd/user/swaybg.service` with the following contents:
 
-        [Unit]
-        PartOf=graphical-session.target
-        After=graphical-session.target
-        Requisite=graphical-session.target
+    ```systemd
+    [Unit]
+    PartOf=graphical-session.target
+    After=graphical-session.target
+    Requisite=graphical-session.target
 
-        [Service]
-        ExecStart=/usr/bin/swaybg -m fill -i "%h/Pictures/LakeSide.png"
-        Restart=on-failure
+    [Service]
+    ExecStart=/usr/bin/swaybg -m fill -i "%h/Pictures/LakeSide.png"
+    Restart=on-failure
+    ```
 
     Replace the image path with the one you want.
     `%h` is expanded to your home directory.
@@ -38,14 +40,16 @@ Unlike [`spawn-at-startup`](./Configuration:-Miscellaneous#spawn-at-startup), th
 4.  `swayidle` similarly does not provide a service, so we will also make our own.
     Create `~/.config/systemd/user/swayidle.service` with the following contents:
 
-        [Unit]
-        PartOf=graphical-session.target
-        After=graphical-session.target
-        Requisite=graphical-session.target
+    ```systemd
+    [Unit]
+    PartOf=graphical-session.target
+    After=graphical-session.target
+    Requisite=graphical-session.target
 
-        [Service]
-        ExecStart=/usr/bin/swayidle -w timeout 601 'niri msg action power-off-monitors' timeout 600 'swaylock -f' before-sleep 'swaylock -f'
-        Restart=on-failure
+    [Service]
+    ExecStart=/usr/bin/swayidle -w timeout 601 'niri msg action power-off-monitors' timeout 600 'swaylock -f' before-sleep 'swaylock -f'
+    Restart=on-failure
+    ```
 
     Then, run `systemctl --user daemon-reload` and add it to the niri session:
 
