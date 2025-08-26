@@ -15,6 +15,7 @@
 *   [Xwayland](./Xwayland)
 *   [Gestures](./Gestures)
 *   [Packaging niri](./Packaging-niri)
+*   [Accessibility](./Accessibility)
 *   [FAQ](./FAQ)
 
 ## Configuration
