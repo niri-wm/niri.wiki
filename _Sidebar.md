@@ -15,6 +15,7 @@
 *   [Xwayland](./Xwayland)
 *   [Gestures](./Gestures)
 *   [Packaging niri](./Packaging-niri)
+*   [Integrating niri](./Integrating-niri)
 *   [Accessibility](./Accessibility)
 *   [FAQ](./FAQ)
 
