@@ -17,6 +17,7 @@
 *   [Packaging niri](./Packaging-niri)
 *   [Integrating niri](./Integrating-niri)
 *   [Accessibility](./Accessibility)
+*   [Name and Logo](./Name-and-Logo)
 *   [FAQ](./FAQ)
 
 ## Configuration
