@@ -13,6 +13,7 @@ You can find documentation for various sections of the config on these wiki page
 *   [`animations {}`](./Configuration:-Animations)
 *   [`gestures {}`](./Configuration:-Gestures)
 *   [`debug {}`](./Configuration:-Debug-Options)
+*   [`include "other.kdl"`](./Configuration:-Include)
 
 ### Loading
 

@@ -35,6 +35,7 @@
 *   [Animations](./Configuration:-Animations)
 *   [Gestures](./Configuration:-Gestures)
 *   [Debug Options](./Configuration:-Debug-Options)
+*   [Include](./Configuration:-Include)
 
 ## Development
 
