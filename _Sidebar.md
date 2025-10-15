@@ -14,6 +14,7 @@
 *   [Nvidia](./Nvidia)
 *   [Xwayland](./Xwayland)
 *   [Gestures](./Gestures)
+*   [Fullscreen and Maximize](./Fullscreen-and-Maximize)
 *   [Packaging niri](./Packaging-niri)
 *   [Integrating niri](./Integrating-niri)
 *   [Accessibility](./Accessibility)
