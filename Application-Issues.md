@@ -2,7 +2,11 @@
 
 Electron-based applications can run directly on Wayland, but it's not the default.
 
-For Electron > 28, you can set an environment variable:
+For Electron ≥ 39, you can use the command-line flag if the app does not default to Wayland:
+
+    --ozone-platform=wayland
+
+For Electron < 39, you can set an environment variable:
 
 ```kdl
 environment {
@@ -10,7 +14,7 @@ environment {
 }
 ```
 
-For previous versions, you need to pass command-line flags to the target application:
+For Electron ≤ 28, you need to pass command-line flags to the target application:
 
     --enable-features=UseOzonePlatform --ozone-platform-hint=auto
 
