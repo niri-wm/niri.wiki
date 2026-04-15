@@ -15,6 +15,7 @@
 *   [Xwayland](./Xwayland)
 *   [Gestures](./Gestures)
 *   [Fullscreen and Maximize](./Fullscreen-and-Maximize)
+*   [Window Effects](./Window-Effects)
 *   [Packaging niri](./Packaging-niri)
 *   [Integrating niri](./Integrating-niri)
 *   [Accessibility](./Accessibility)
