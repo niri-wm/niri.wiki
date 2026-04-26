@@ -18,6 +18,7 @@
 *   [Window Effects](./Window-Effects)
 *   [Packaging niri](./Packaging-niri)
 *   [Integrating niri](./Integrating-niri)
+*   [Security Model](./Security-Model)
 *   [Accessibility](./Accessibility)
 *   [Name and Logo](./Name-and-Logo)
 *   [FAQ](./FAQ)
