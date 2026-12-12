@@ -8,6 +8,7 @@
 *   [Tabs](./Tabs)
 *   [Overview](./Overview)
 *   [Screencasting](./Screencasting)
+*   [Global Shortcuts](./Global-Shortcuts)
 *   [Layer‐Shell Components](./Layer%E2%80%90Shell-Components)
 *   [IPC, `niri msg`](./IPC)
 *   [Application-Specific Issues](./Application-Issues)
